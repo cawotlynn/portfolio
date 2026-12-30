@@ -5,9 +5,9 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
   {
     title: 'Languages',
     skills: [
-      { name: 'Python', note: 'Coursework & small programs' },
+      { name: 'Python', note: 'Data science coursework in Google Colab & self-study' },
       { name: 'Java (JDK 25)', note: 'Coursework & OOP' },
-      { name: 'C++', note: 'Coursework & small programs' },
+      { name: 'C++', note: 'CS coursework on core programming logic & syntax' },
       { name: 'JavaScript', note: 'Particle Field & the spellbook' },
       { name: 'TypeScript', note: 'Worksheets, flashcards & this site' },
       { name: 'HTML5', note: 'Used in every project here' },
@@ -27,7 +27,7 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
   },
   {
     title: 'Core concepts',
-    skills: [{ name: 'OOP', note: 'Coursework, mostly in Java' }],
+    skills: [{ name: 'OOP', note: 'Classes, encapsulation, inheritance & polymorphism, from my current studies' }],
   },
 ]
 

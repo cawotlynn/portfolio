@@ -49,4 +49,4 @@ Nav, Hero (keycaps), Ticker, Projects, Timeline, Skills (globe), Contact. AboutP
 
 ## Still to do
 
-- Confirm the Python, C++ and OOP captions in `src/data/skills.ts`. They were guesses.
+- Nothing at the moment.

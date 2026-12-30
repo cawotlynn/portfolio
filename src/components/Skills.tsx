@@ -48,7 +48,8 @@ export default function Skills() {
                     </ErrorBoundary>
                   )}
                 </div>
-                <p aria-live="polite" className="mt-1 min-h-13 px-6 text-center text-balance md:min-h-7 md:px-0">
+                {/* Tall enough for the longest caption, so the page doesn't move when one appears. */}
+                <p aria-live="polite" className="mt-1 min-h-18 px-6 text-center text-balance sm:min-h-12 md:px-0">
                   {current ? (
                     <>
                       <span className="font-medium text-maroon">{current.name}</span> — {current.note}
