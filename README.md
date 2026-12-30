@@ -1,4 +1,4 @@
-# Song Tung Lynn: Portfolio
+# Portfolio
 
 My personal site, with four web projects you can preview, read about and try. I'm a first-year Computer Science (AI) student at the University of Malaya, looking for my first software engineering internship.
 
@@ -11,7 +11,8 @@ My personal site, with four web projects you can preview, read about and try. I'
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?logo=framer&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
 
-![Four project cards in a two by two grid, each with a small illustrated preview of the app](docs/screenshots/portfolio-grid.png)
+<img width="1057" height="860" alt="image" src="https://github.com/user-attachments/assets/de9a5bac-e129-4212-99b8-86170aa7f2cd" />
+
 
 ## Featured projects
 
@@ -22,6 +23,7 @@ My personal site, with four web projects you can preview, read about and try. I'
 | **Lesson & Worksheet Studio for Tutors** | Builds printable worksheets from the Malaysian syllabus in English, 中文 or both, with answer keys and a saved library. | [Demo](https://worksheet-studio-six.vercel.app/) · [Code](https://github.com/cawotlynn/worksheet-studio) |
 | **Flashcards App** | Turns notes, slides and screenshots into flashcards, then schedules reviews by how well you knew each one. | [Demo](https://flashcard-app-ten-psi.vercel.app/) · [Code](https://github.com/cawotlynn/flashcard-app) |
 
+
 ## Highlights
 
 - **Animated project previews:** each card has a miniature of the real app, drawn in SVG and CSS. There are no videos, image files or JavaScript animation loops, and only `transform` and `opacity` move.
@@ -29,8 +31,6 @@ My personal site, with four web projects you can preview, read about and try. I'
 - **Project details pop-up:** clicking a card opens a native `<dialog>` with an overview, key features and a switcher for the other projects. It works with a keyboard and becomes a full-height sheet on phones.
 - **3D skills globe:** Three.js loads only when the section gets close, and stops drawing when it's off screen.
 - **Reduced motion:** every animation has a still version for visitors who prefer it.
-
-![Pop-up with the overview and key features of Lesson and Worksheet Studio](docs/screenshots/project-modal.png)
 
 ## Run it locally
 
