@@ -21,5 +21,5 @@ export const profile = {
   email: 'tunglynn20@gmail.com',
   github: 'https://github.com/cawotlynn',
   linkedin: 'https://www.linkedin.com/in/song-tung-lynn-917035310/',
-  resume: '/Song_Tung_Lynn_CV.pdf',
+  resume: `${import.meta.env.BASE_URL}Song_Tung_Lynn_CV.pdf`,
 }

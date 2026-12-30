@@ -2,7 +2,7 @@
 
 My personal site, with four web projects you can preview, read about and try. I'm a first-year Computer Science (AI) student at the University of Malaya, looking for my first software engineering internship.
 
-**[Live demo](https://YOUR-PORTFOLIO-URL.vercel.app)**
+**[Live demo](https://cawotlynn.github.io/portfolio/)**
 
 ![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -45,9 +45,10 @@ npm run dev
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Starts the local site, usually at <http://localhost:5173> |
+| `npm run dev` | Starts the local site, usually at <http://localhost:5173/portfolio/> |
 | `npm run build` | Checks types and builds the site into `dist/` |
 | `npm run preview` | Serves the production build locally |
+| `npm run deploy` | Builds the site and publishes it to GitHub Pages |
 
 ## Where things live
 
@@ -66,4 +67,6 @@ To add a project preview, create the component, register it in `src/components/P
 
 ## Deployment
 
-The site deploys to [Vercel](https://vercel.com/), which detects Vite, so there is nothing to configure.
+The site is on GitHub Pages. `npm run deploy` builds it and pushes `dist/` to the `gh-pages` branch. Pushing to `main` alone does not update the live site.
+
+`base` in `vite.config.ts` must match the repo name. To host the site at the root of a domain instead, change it to `/`.

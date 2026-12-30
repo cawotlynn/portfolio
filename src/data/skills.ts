@@ -22,7 +22,7 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
       { name: 'Tailwind CSS', note: 'Styling for this site' },
       { name: 'Three.js', note: 'Particle Field & this globe' },
       { name: 'Git & GitHub', note: 'Version control for my projects' },
-      { name: 'Vercel', note: 'Hosting for this site' },
+      { name: 'Vercel', note: 'Hosting for worksheets & flashcards' },
     ],
   },
   {

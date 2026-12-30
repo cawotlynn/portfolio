@@ -1,11 +1,13 @@
 # Portfolio of Song Tung Lynn
 
-Personal site to land a first software engineering internship. Single page, plus an About slide-over. Will be deployed on Vercel. See README.md for where each piece of content lives.
+Personal site to land a first software engineering internship. Single page, plus an About slide-over. Deployed to GitHub Pages at https://cawotlynn.github.io/portfolio/. See README.md for where each piece of content lives.
 
 ## Commands
 
 - `npm run dev`: local site
 - `npm run build`: type-check and production build. Run it before calling a change done.
+- `npm run deploy`: build and publish to the `gh-pages` branch. Pushing to `main` does not update the live site.
+- The site is served from `/portfolio/`, so links to files in `public/` need `import.meta.env.BASE_URL`.
 - There are no tests and no linter. Code is formatted with Prettier: no semicolons, single quotes, 120 columns.
 
 ## Stack
@@ -48,4 +50,3 @@ Nav, Hero (keycaps), Ticker, Projects, Timeline, Skills (globe), Contact. AboutP
 ## Still to do
 
 - Confirm the Python, C++ and OOP captions in `src/data/skills.ts`. They were guesses.
-- Deploy on Vercel, then replace `YOUR-PORTFOLIO-URL` in README.md.
