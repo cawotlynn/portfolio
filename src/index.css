@@ -1,0 +1,428 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #faf7f2;
+  --color-sand: #f2ece1;
+  --color-ink: #1c1917;
+  --color-ink-soft: #57504b;
+  --color-card: #fffdf9;
+  --color-note: #f7f0dc;
+  --color-blush: #e9b9b0;
+  --color-maroon: #6e1b2a;
+  --color-maroon-dark: #551420;
+
+  --font-script: 'Pinyon Script', cursive;
+  --font-serif: 'Hina Mincho', serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(110 27 42 / 0.04), 0 18px 40px -24px rgb(28 25 23 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    position: relative;
+  }
+
+  /* Barely visible paper grain. It scrolls with the page, like real paper. */
+  body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    background: url('./assets/grain.png');
+    opacity: 0.03;
+    pointer-events: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-maroon);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--color-maroon);
+    color: var(--color-paper);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 86rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  /* Tinted section with hairlines above and below. */
+  .band {
+    background: var(--color-sand);
+    border-block: 1px solid rgb(28 25 23 / 0.2);
+  }
+
+  /*
+   * Tactile surfaces: ink outline and a hard offset shadow. On hover they sink
+   * halfway into the shadow, and all the way when pressed. `translate` is used
+   * so that it doesn't fight Framer Motion, which owns `transform`.
+   */
+  .btn,
+  .ink-card {
+    --lift: 4px;
+    border: 1.5px solid var(--color-ink);
+    box-shadow: var(--lift) var(--lift) 0 var(--color-ink);
+    transition:
+      translate 140ms ease-out,
+      box-shadow 140ms ease-out,
+      background-color 140ms;
+  }
+
+  .ink-card {
+    --lift: 6px;
+  }
+
+  .btn:hover,
+  .press-area:hover .ink-card {
+    translate: calc(var(--lift) / 2) calc(var(--lift) / 2);
+    box-shadow: calc(var(--lift) / 2) calc(var(--lift) / 2) 0 var(--color-ink);
+  }
+
+  .btn:active {
+    translate: var(--lift) var(--lift);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+
+  .btn {
+    position: relative;
+    border-radius: 9999px;
+    padding: 0.75rem clamp(1.1rem, 4vw, 1.5rem);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* Keeps the pointer over the button while it moves. */
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+  }
+
+  .btn-small {
+    --lift: 3px;
+    padding: 0.45rem 1.05rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-primary {
+    background: var(--color-maroon);
+    color: var(--color-paper);
+  }
+
+  .btn-outline {
+    background: var(--color-card);
+  }
+
+  .btn-outline:hover {
+    background: var(--color-note);
+  }
+
+  /* Grid / List switch. */
+  .toggle {
+    display: flex;
+    overflow: hidden;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 9999px;
+    background: var(--color-card);
+    box-shadow: 3px 3px 0 var(--color-ink);
+  }
+
+  .toggle button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 160ms,
+      color 160ms;
+  }
+
+  .toggle button:focus-visible {
+    outline-offset: -5px;
+    border-radius: 9999px;
+  }
+
+  .toggle button[aria-pressed='true'] {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* About slide-over. */
+  .panel {
+    margin: 0 0 0 auto;
+    width: min(50rem, 100vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    border-left: 1.5px solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    translate: 100% 0;
+    transition:
+      translate 420ms cubic-bezier(0.22, 0.8, 0.25, 1),
+      overlay 420ms allow-discrete,
+      display 420ms allow-discrete;
+  }
+
+  .panel::backdrop {
+    background: rgb(28 25 23 / 0.45);
+    opacity: 0;
+    transition:
+      opacity 420ms,
+      overlay 420ms allow-discrete,
+      display 420ms allow-discrete;
+  }
+
+  .panel[open] {
+    translate: 0 0;
+  }
+
+  .panel[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .panel[open] {
+      translate: 100% 0;
+    }
+
+    .panel[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  html:has(.panel[open]) {
+    overflow: hidden;
+  }
+
+  /* Portrait that turns over like a card. */
+  .flip {
+    display: block;
+    width: 100%;
+    perspective: 1400px;
+    cursor: pointer;
+  }
+
+  .flip-inner {
+    display: block;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 750ms cubic-bezier(0.45, 0.05, 0.2, 1);
+  }
+
+  .flip[data-flipped='true'] .flip-inner {
+    transform: rotateY(180deg);
+  }
+
+  /* A small nudge under the mouse. Touch screens would keep it stuck. */
+  @media (hover: hover) {
+    .flip:hover .flip-inner {
+      transform: rotateY(7deg);
+    }
+
+    .flip[data-flipped='true']:hover .flip-inner {
+      transform: rotateY(173deg);
+    }
+  }
+
+  .flip-face {
+    backface-visibility: hidden;
+  }
+
+  .flip-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+  }
+
+  /* Rolling year in the timeline. The stroke thickens Hina Mincho, which has one weight. */
+  .year {
+    display: flex;
+    margin-top: 1.5rem;
+    margin-left: -0.03em;
+    font-family: var(--font-serif);
+    font-size: clamp(8rem, 19vw, 17.5rem);
+    line-height: 1;
+    color: var(--color-maroon);
+    -webkit-text-stroke: 0.018em currentColor;
+  }
+
+  .year-digit {
+    height: 1em;
+    width: 0.52em;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .year-digit > span {
+    display: block;
+    transition: transform 700ms cubic-bezier(0.5, 0.05, 0.15, 1);
+  }
+
+  .year-digit > span > span {
+    display: block;
+    height: 1em;
+  }
+
+  .taped-note {
+    position: relative;
+    border: 1.5px solid var(--color-ink);
+    border-radius: 3px;
+    background: var(--color-note);
+    box-shadow: 6px 6px 0 var(--color-ink);
+    padding: 3rem clamp(1.5rem, 4vw, 2.25rem) 2.25rem;
+    rotate: -2deg;
+    transition: rotate 260ms ease-out;
+  }
+
+  .taped-note:hover {
+    rotate: 0deg;
+  }
+
+  .tape {
+    position: absolute;
+    top: -1.05rem;
+    left: 50%;
+    width: 8rem;
+    height: 2.1rem;
+    rotate: 3deg;
+    translate: -50% 0;
+    background: rgb(226 168 158 / 0.62);
+    /* Torn ends. */
+    clip-path: polygon(
+      0 0,
+      3% 12%,
+      0 25%,
+      3% 37%,
+      0 50%,
+      3% 62%,
+      0 75%,
+      3% 87%,
+      0 100%,
+      100% 100%,
+      97% 87%,
+      100% 75%,
+      97% 62%,
+      100% 50%,
+      97% 37%,
+      100% 25%,
+      97% 12%,
+      100% 0
+    );
+  }
+
+  /* Marker stroke that is drawn under the email, then fills up on hover. */
+  .highlighter {
+    padding-inline: 0.2em;
+    background: linear-gradient(100deg, rgb(233 185 176 / 0.75), var(--color-blush) 30%, rgb(233 185 176 / 0.85)) 0
+      88% / 0% 34% no-repeat;
+    border-radius: 0.3em 0.1em 0.35em 0.15em;
+    transition: background-size 700ms cubic-bezier(0.6, 0.05, 0.25, 1);
+  }
+
+  .highlighter[data-inked='true'] {
+    background-size: 100% 34%;
+  }
+
+  .highlighter[data-inked='true']:hover {
+    background-size: 100% 90%;
+    transition-duration: 220ms;
+  }
+
+  /* Round top, gently rounded bottom. Sized for the 4:5 portrait. */
+  .arch {
+    border-radius: 50% 50% 1.5rem 1.5rem / 40% 40% 1.5rem 1.5rem;
+  }
+
+  .arch > .arch {
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+  }
+
+  .heading-serif {
+    font-family: var(--font-serif);
+    font-size: clamp(2.75rem, 5.5vw, 5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .heading-script {
+    font-family: var(--font-script);
+    font-size: clamp(4.75rem, 10vw, 9rem);
+    line-height: 0.85;
+    color: var(--color-maroon);
+  }
+
+  .link {
+    padding-block: 0.25rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition:
+      background-size 220ms,
+      color 160ms;
+  }
+
+  .link[aria-current],
+  .link:hover {
+    background-size: 100% 1px;
+    color: var(--color-maroon);
+  }
+
+  /* Typing cursor. Blinks while typing, then fades. */
+  .caret {
+    display: inline-block;
+    width: max(1.5px, 0.018em);
+    height: 0.72em;
+    margin-left: 0.17em;
+    background: var(--color-maroon);
+    translate: 0 0.06em;
+    animation: blink 900ms steps(1) infinite;
+    transition: opacity 600ms ease;
+  }
+
+  .caret[data-state='fading'] {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

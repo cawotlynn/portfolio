@@ -1,0 +1,282 @@
+/*
+ * Card previews. Only transform and opacity move. `data-active` is set by
+ * ProjectMedia while the card is hovered or a link inside it has focus.
+ * All movement sits in the no-preference query, so reduced motion gets a still.
+ */
+.preview-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+}
+
+.sheet-left {
+  transform: rotate(-13deg);
+}
+.sheet-middle {
+  transform: translateY(-5px) rotate(4deg);
+}
+.sheet-right {
+  transform: translateY(3px) rotate(12deg);
+}
+
+/*
+ * The study scene is sized in em, and 1em is 1/30 of the thumbnail's width.
+ * Colours are the dark theme of the Flashcards app (src/style.css in its repo).
+ */
+.study {
+  --study-bg: #0f0b29;
+  --study-surface: #1a153d;
+  --study-ink: #f5f4ff;
+  --study-muted: #aaa5cf;
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  background: var(--study-bg);
+  color: var(--study-ink);
+}
+.study-desk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(100cqw / 30);
+  line-height: 1.3;
+  text-align: center;
+  perspective: 45em;
+}
+
+/* Faded notes page and slide, tucked behind the card. */
+.study-source {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: 0.4em;
+}
+.study-note {
+  width: 8.5em;
+  height: 11.5em;
+  background: repeating-linear-gradient(transparent 0 1.1em, rgb(255 255 255 / 0.13) 1.1em 1.18em) 0.9em 0.6em / 6.6em
+    9.6em no-repeat rgb(255 255 255 / 0.04);
+  transform: translate(-10.6em, -6.2em) rotate(-9deg);
+}
+.study-slide {
+  width: 10em;
+  height: 6.6em;
+  background:
+    linear-gradient(rgb(139 92 246 / 0.6), rgb(139 92 246 / 0.6)) 6em 1em / 3em 0.35em no-repeat,
+    repeating-linear-gradient(transparent 0 0.9em, rgb(255 255 255 / 0.13) 0.9em 0.98em) 6em 1.6em / 3em 3.8em no-repeat,
+    rgb(255 255 255 / 0.04);
+  transform: translate(1em, -6.3em) rotate(8deg);
+}
+
+.study-card {
+  position: relative;
+  width: 15.5em;
+  height: 10.6em;
+  transform-style: preserve-3d;
+}
+.study-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1em 0.9em;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.9em;
+  background: var(--study-surface);
+  box-shadow: 0 0.5em 1.6em rgb(4 2 18 / 0.6);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.study-back {
+  transform: rotateY(180deg);
+}
+.study-question {
+  font-size: 1.4em;
+  font-weight: 600;
+}
+.study-hint {
+  color: var(--study-muted);
+  font-size: 0.72em;
+}
+.study-answer {
+  margin-block: auto;
+  font-size: 1.05em;
+  font-weight: 500;
+}
+.study-ratings {
+  display: flex;
+  gap: 0.35em;
+}
+.study-pill {
+  position: relative;
+  padding: 0.2em 0.75em;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 99em;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--study-muted);
+  font-size: 0.72em;
+}
+.study-again {
+  --rate: 244 63 94;
+  --rate-ink: #fda4af;
+  --rate-delay: 600ms;
+}
+.study-hard {
+  --rate: 245 158 11;
+  --rate-ink: #fcd34d;
+  --rate-delay: 700ms;
+}
+.study-good {
+  --rate: 16 185 129;
+  --rate-ink: #6ee7b7;
+  --rate-delay: 800ms;
+}
+.study-easy {
+  --rate: 59 130 246;
+  --rate-ink: #a5ccff;
+  --rate-delay: 900ms;
+}
+/* Lit copy of the pill, faded in on top once the card has turned. Opaque, to hide the one below. */
+.study-rating::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  border: 1px solid rgb(var(--rate) / 0.8);
+  background: linear-gradient(rgb(var(--rate) / 0.25), rgb(var(--rate) / 0.25)) var(--study-surface);
+  background-origin: border-box;
+  box-shadow: 0 0 0.8em rgb(var(--rate) / 0.35);
+  color: var(--rate-ink);
+  opacity: 0;
+}
+
+/* No hint where hovering doesn't flip the card. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .study-hint {
+    visibility: hidden;
+  }
+}
+
+.orbit,
+.orbit-boost {
+  position: absolute;
+  inset: 0;
+}
+
+.track-glow {
+  opacity: 0.55;
+}
+.sparkle {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet,
+  .book-tilt {
+    transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  [data-active='true'] .sheet-left {
+    transform: translate(-56px, -8px);
+  }
+  [data-active='true'] .sheet-middle {
+    transform: translateY(-14px);
+    transition-delay: 40ms;
+  }
+  [data-active='true'] .sheet-right {
+    transform: translate(56px, -8px);
+    transition-delay: 80ms;
+  }
+
+  .study-card {
+    transition: transform 650ms cubic-bezier(0.3, 0.1, 0.2, 1);
+  }
+  [data-active='true'] .study-card {
+    transform: rotateY(180deg);
+  }
+  .study-rating::after {
+    transition: opacity 200ms ease-out;
+  }
+  [data-active='true'] .study-rating::after {
+    opacity: 1;
+    transition-delay: var(--rate-delay);
+  }
+  [data-active='true'] .study-good {
+    animation: preview-rate 1.4s ease-in-out 1100ms infinite;
+  }
+
+  .orbit {
+    animation: preview-spin 24s linear infinite;
+  }
+  .orbit-boost {
+    animation: preview-spin 5s linear infinite paused;
+  }
+  .orbit-outer,
+  .orbit-outer .orbit-boost {
+    animation-direction: reverse;
+  }
+  .track-glow {
+    transition: opacity 400ms ease-out;
+  }
+  [data-active='true'] .track-glow {
+    opacity: 1;
+  }
+
+  [data-active='true'] .book-tilt {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+  /* Paused rather than removed, so they stop where they are instead of snapping back. */
+  .book-float {
+    animation: preview-float 1.6s ease-in-out infinite alternate paused;
+  }
+  .sparkle {
+    animation: preview-sparkle 900ms ease-in-out infinite alternate paused;
+  }
+  g:nth-of-type(even) > .sparkle {
+    animation-duration: 1200ms;
+  }
+
+  [data-active='true'] :is(.orbit-boost, .book-float, .sparkle) {
+    animation-play-state: running;
+  }
+}
+
+@keyframes preview-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes preview-rate {
+  30% {
+    transform: scale(1.1);
+  }
+  60% {
+    transform: none;
+  }
+}
+
+@keyframes preview-float {
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes preview-sparkle {
+  from {
+    transform: scale(0.85);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
