@@ -1,49 +1,70 @@
-const rings = [
-  { name: 'inner', radius: 76, dots: ['#FFD43B', '#FF78B7', '#38D3E8', '#FF9F6B', '#B7A6FF'], size: 5 },
-  { name: 'outer', radius: 104, dots: ['#38D3E8', '#FFD43B', '#FF78B7'], size: 3.5 },
-]
+import { useId, type CSSProperties } from 'react'
+
+const DOTS = 900
+const LAYERS = 14
+const RADIUS = 92
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5))
 
 const scene = { viewBox: '0 0 480 270', preserveAspectRatio: 'xMidYMid slice', className: 'preview-scene' }
 
+/** The app's own hues, from its blue round to turquoise. */
+const HUES = [207, 266, 324, 534]
+const stops = Array.from({ length: 13 }, (_, i) => {
+  const position = (i / 12) * (HUES.length - 1)
+  const from = Math.min(Math.floor(position), HUES.length - 2)
+  const hue = HUES[from] + (HUES[from + 1] - HUES[from]) * (position - from)
+  return { offset: i / 12, color: `hsl(${Math.round(hue % 360)} 72% 62%)` }
+})
+
 /**
- * Particles on two tracks. Each ring sits in two nested spinners: one always
- * turns slowly, and the other adds speed on hover, so nothing jumps.
+ * The app's Fibonacci sphere, cut into flat layers from back to front. Each layer is one path whose
+ * dots are zero-length strokes with round caps, so 900 dots cost 14 elements.
  */
+const layers = Array.from({ length: LAYERS }, (_, i) => ({ depth: ((i + 0.5) / LAYERS) * 2 - 1, path: '' }))
+for (let i = 0; i < DOTS; i++) {
+  const y = 1 - (i / (DOTS - 1)) * 2
+  const ring = Math.sqrt(1 - y * y)
+  const x = Math.cos(GOLDEN_ANGLE * i) * ring
+  const z = Math.sin(GOLDEN_ANGLE * i) * ring
+  const layer = layers[Math.min(LAYERS - 1, Math.floor(((z + 1) / 2) * LAYERS))]
+  layer.path += `M${(240 + x * RADIUS).toFixed(1)} ${(135 - y * RADIUS).toFixed(1)}h.01`
+}
+
+/** The particle sphere. On hover it bursts outward a little and turns. */
 export default function ParticlesPreview() {
+  const gradient = useId()
+
   return (
-    <>
+    <div className="particles">
       <svg {...scene}>
-        <rect width="480" height="270" fill="#16141C" />
-        <g fill="none" stroke="#E9B9B0">
-          <circle cx="240" cy="135" r="104" opacity="0.25" strokeDasharray="2 7" />
-          <circle cx="240" cy="135" r="76" strokeWidth="1.5" opacity="0.8" />
-          <g className="track-glow">
-            <circle cx="240" cy="135" r="76" strokeWidth="6" opacity="0.3" />
-            <circle cx="240" cy="135" r="76" strokeWidth="14" opacity="0.14" />
-          </g>
-        </g>
-        <circle cx="240" cy="135" r="4" fill="#FAF7F2" />
+        <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={135 - RADIUS} y2={135 + RADIUS}>
+          {stops.map(({ offset, color }) => (
+            <stop key={offset} offset={offset} stopColor={color} />
+          ))}
+        </linearGradient>
+        <circle cx="38" cy="245" r="2.5" fill="#6EE7A0" opacity="0.7" />
+        <text x="46" y="248.5" fontSize="9.5" fill="#fff" opacity="0.5">
+          Show a hand to begin
+        </text>
       </svg>
 
-      {rings.map(({ name, radius, dots, size }) => (
-        <div key={name} className={`orbit orbit-${name}`}>
-          <div className="orbit-boost">
-            <svg {...scene}>
-              {dots.map((color, i) => {
-                const angle = (i / dots.length) * 2 * Math.PI
-                const cx = 240 + radius * Math.cos(angle)
-                const cy = 135 + radius * Math.sin(angle)
-                return (
-                  <g key={color} fill={color}>
-                    <circle cx={cx} cy={cy} r={size * 2} opacity="0.25" />
-                    <circle cx={cx} cy={cy} r={size} />
-                  </g>
-                )
-              })}
-            </svg>
-          </div>
+      <div className="particles-burst">
+        <div className="particles-turn">
+          {layers.map(({ depth, path }) => (
+            <div key={depth} className="particles-layer" style={{ '--depth': depth } as CSSProperties}>
+              <svg {...scene}>
+                <path
+                  d={path}
+                  stroke={`url(#${gradient})`}
+                  strokeWidth={2.9 + depth * 0.8}
+                  strokeLinecap="round"
+                  opacity={0.7 + depth * 0.3}
+                />
+              </svg>
+            </div>
+          ))}
         </div>
-      ))}
-    </>
+      </div>
+    </div>
   )
 }

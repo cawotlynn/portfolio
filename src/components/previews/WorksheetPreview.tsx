@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 const INK = '#1E1B4B'
 
 const sheets = [
@@ -8,13 +10,15 @@ const sheets = [
 
 /** Three worksheets that straighten and fan apart. */
 export default function WorksheetPreview() {
+  const dots = useId() // the pop-up can show a second copy
+
   return (
     <svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" className="preview-scene">
-      <pattern id="worksheet-dots" width="15" height="15" patternUnits="userSpaceOnUse">
+      <pattern id={dots} width="15" height="15" patternUnits="userSpaceOnUse">
         <circle cx="7.5" cy="7.5" r="1" fill="#D3CEF2" />
       </pattern>
       <rect width="480" height="270" fill="#F7F6FF" />
-      <rect width="480" height="270" fill="url(#worksheet-dots)" />
+      <rect width="480" height="270" fill={`url(#${dots})`} />
 
       {sheets.map(({ side, x, color }) => (
         <g key={side} transform={`translate(${x} 118)`}>

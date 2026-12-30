@@ -40,6 +40,7 @@ Nav, Hero (keycaps), Ticker, Projects, Timeline, Skills (globe), Contact. AboutP
 - Three.js loads lazily, only near the Skills section, and the globe stops drawing off screen. The static grid is only for reduced motion or missing WebGL.
 - The globe container uses `touch-action: pan-y`, so sideways drags spin it and vertical swipes scroll the page.
 - Project links are always visible, without hovering.
+- Clicking a project card opens `ProjectDialog`, a native `<dialog>`. Links inside the card stop propagation, and the title is a real button for keyboards.
 - Project thumbnails are SVG and CSS scenes in `src/components/previews`, animating only transform and opacity. No video embeds.
 - No sideways scrolling at 320px wide.
 - Buttons and cards move with the CSS `translate` property, because Framer Motion owns `transform`.
@@ -47,4 +48,4 @@ Nav, Hero (keycaps), Ticker, Projects, Timeline, Skills (globe), Contact. AboutP
 ## Still to do
 
 - Confirm the Python, C++ and OOP captions in `src/data/skills.ts`. They were guesses.
-- First push to GitHub, then deploy on Vercel.
+- Deploy on Vercel, then replace `YOUR-PORTFOLIO-URL` in README.md.

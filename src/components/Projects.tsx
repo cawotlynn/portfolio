@@ -1,8 +1,9 @@
 import { m, useReducedMotion } from 'framer-motion'
 import { useState } from 'react'
-import { projects } from '../data/projects'
+import { projects, type Project } from '../data/projects'
 import { GridIcon, ListIcon } from './icons'
 import ProjectCard from './ProjectCard'
+import ProjectDialog from './ProjectDialog'
 import ProjectRow from './ProjectRow'
 import SectionLabel from './SectionLabel'
 import TypedText from './TypedText'
@@ -16,7 +17,15 @@ type View = (typeof views)[number]['id']
 
 export default function Projects() {
   const [view, setView] = useState<View>('grid')
+  // The project stays set while the pop-up closes, so its content doesn't vanish mid-animation.
+  const [selected, setSelected] = useState(projects[0])
+  const [dialogOpen, setDialogOpen] = useState(false)
   const reduceMotion = useReducedMotion()
+
+  const openDetails = (project: Project) => {
+    setSelected(project)
+    setDialogOpen(true)
+  }
 
   return (
     <section id="projects" className="band">
@@ -55,11 +64,22 @@ export default function Projects() {
         >
           {projects.map((project) => (
             <li key={project.title} className={view === 'grid' ? 'press-area' : undefined}>
-              {view === 'grid' ? <ProjectCard project={project} /> : <ProjectRow project={project} />}
+              {view === 'grid' ? (
+                <ProjectCard project={project} onOpen={() => openDetails(project)} />
+              ) : (
+                <ProjectRow project={project} onOpen={() => openDetails(project)} />
+              )}
             </li>
           ))}
         </m.ul>
       </div>
+
+      <ProjectDialog
+        project={selected}
+        open={dialogOpen}
+        onSelect={setSelected}
+        onClose={() => setDialogOpen(false)}
+      />
     </section>
   )
 }

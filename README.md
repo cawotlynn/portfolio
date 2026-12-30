@@ -1,39 +1,69 @@
-# Song Tung Lynn, portfolio
+# Song Tung Lynn: Portfolio
 
-Personal site built with React, TypeScript, Vite, Tailwind CSS, Framer Motion and React Three Fiber.
+My personal site, with four web projects you can preview, read about and try. I'm a first-year Computer Science (AI) student at the University of Malaya, looking for my first software engineering internship.
 
-## Run it
+**[Live demo](https://YOUR-PORTFOLIO-URL.vercel.app)**
+
+![React](https://img.shields.io/badge/React_19-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-0F172A?logo=tailwindcss&logoColor=38BDF8)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?logo=framer&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+
+![Four project cards in a two by two grid, each with a small illustrated preview of the app](docs/screenshots/portfolio-grid.png)
+
+## Featured projects
+
+| Project | What it does | Links |
+| --- | --- | --- |
+| **Particle Field** | A sphere of 3,000 particles that you move, resize and burst with hand gestures over your webcam, or with mouse and touch. | [Demo](https://particles-field.netlify.app/) · [Code](https://github.com/cawotlynn/Particle-field) |
+| **The Hogwarts Book of Spells** | Say or type one of 25 spells and an owl drops off a scroll explaining what it does. One HTML file, no libraries. | [Demo](https://hogwarts-spellbook.netlify.app/) · [Code](https://github.com/cawotlynn/Hogwarts-Book-of-Spells) |
+| **Lesson & Worksheet Studio for Tutors** | Builds printable worksheets from the Malaysian syllabus in English, 中文 or both, with answer keys and a saved library. | [Demo](https://worksheet-studio-six.vercel.app/) · [Code](https://github.com/cawotlynn/worksheet-studio) |
+| **Flashcards App** | Turns notes, slides and screenshots into flashcards, then schedules reviews by how well you knew each one. | [Demo](https://flashcard-app-ten-psi.vercel.app/) · [Code](https://github.com/cawotlynn/flashcard-app) |
+
+## Highlights
+
+- **Animated project previews:** each card has a miniature of the real app, drawn in SVG and CSS. There are no videos, image files or JavaScript animation loops, and only `transform` and `opacity` move.
+- **A sphere without WebGL:** the Particle Field preview places 900 dots in 14 flat layers, and CSS 3D transforms turn them as one sphere.
+- **Project details pop-up:** clicking a card opens a native `<dialog>` with an overview, key features and a switcher for the other projects. It works with a keyboard and becomes a full-height sheet on phones.
+- **3D skills globe:** Three.js loads only when the section gets close, and stops drawing when it's off screen.
+- **Reduced motion:** every animation has a still version for visitors who prefer it.
+
+![Pop-up with the overview and key features of Lesson and Worksheet Studio](docs/screenshots/project-modal.png)
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org/) 22.12 or newer.
 
 ```bash
+git clone https://github.com/cawotlynn/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
 
-`npm run build` type-checks the code and writes the site to `dist/`.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the local site, usually at <http://localhost:5173> |
+| `npm run build` | Checks types and builds the site into `dist/` |
+| `npm run preview` | Serves the production build locally |
 
-## Edit the content
+## Where things live
 
 | To change | Edit |
 | --- | --- |
 | Name, intro, bio, links | `src/data/profile.ts` |
-| Project cards | `src/data/projects.ts` |
+| Project cards and pop-up text | `src/data/projects.ts` |
+| Project previews | `src/components/previews/` |
 | Timeline | `src/data/timeline.ts` |
-| Hero keycaps | `KEYS` in `src/components/keycaps/KeycapCluster.tsx` |
-| Back of the portrait, About panel | `src/data/profile.ts` |
 | Skills and captions | `src/data/skills.ts` |
+| Hero keycaps | `KEYS` in `src/components/keycaps/KeycapCluster.tsx` |
 | Colours and fonts | `@theme` at the top of `src/index.css` |
-| Resume | replace `public/Song_Tung_Lynn_CV.pdf` (keep the name) |
+| Resume | `public/Song_Tung_Lynn_CV.pdf` (keep the name) |
 
-### Project previews
+To add a project preview, create the component, register it in `src/components/ProjectMedia.tsx`, and set `preview` on the project in `src/data/projects.ts`.
 
-Each card has a small SVG or HTML scene in `src/components/previews/`, animated with CSS in `previews.css`. No videos or images are loaded. They move when someone hovers the card or list row with a mouse, or tabs to a link in it. With reduced motion they stay still.
+## Deployment
 
-To add one, create the component, register it in `src/components/ProjectMedia.tsx`, and set `preview` on the project in `src/data/projects.ts`.
-
-## Skills globe
-
-`src/components/SkillsGlobe.tsx`. Three.js is a separate file that loads only as the section gets close. The globe stops when it's off screen or the tab is hidden. On narrow screens the camera moves back until every tile fits. Only visitors who prefer reduced motion and browsers without WebGL get a plain grid instead.
-
-## Deploy on Vercel
-
-Push the repo to GitHub, import it at vercel.com/new and press Deploy. Vercel detects Vite, so there is nothing to configure.
+The site deploys to [Vercel](https://vercel.com/), which detects Vite, so there is nothing to configure.

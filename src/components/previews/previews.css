@@ -165,13 +165,34 @@
   }
 }
 
-.orbit,
-.orbit-boost {
+/*
+ * The sphere is a stack of flat layers set apart in depth, so turning it is true 3D.
+ * 92 / 480 is its radius over the drawing's width.
+ */
+.particles {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  background: #0a0a0c;
+}
+.particles-burst,
+.particles-turn,
+.particles-layer {
   position: absolute;
   inset: 0;
 }
+.particles-burst {
+  perspective: 160cqw;
+}
+.particles-turn {
+  transform-style: preserve-3d;
+  transform: rotateY(-20deg);
+}
+.particles-layer {
+  transform: translateZ(calc(var(--depth) * 100cqw * 92 / 480));
+}
 
-.track-glow {
+.cast-glow {
   opacity: 0.55;
 }
 .sparkle {
@@ -180,7 +201,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .sheet,
-  .book-tilt {
+  .particles-burst {
     transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
@@ -213,29 +234,26 @@
     animation: preview-rate 1.4s ease-in-out 1100ms infinite;
   }
 
-  .orbit {
-    animation: preview-spin 24s linear infinite;
-  }
-  .orbit-boost {
-    animation: preview-spin 5s linear infinite paused;
-  }
-  .orbit-outer,
-  .orbit-outer .orbit-boost {
-    animation-direction: reverse;
-  }
-  .track-glow {
-    transition: opacity 400ms ease-out;
-  }
-  [data-active='true'] .track-glow {
-    opacity: 1;
-  }
-
-  [data-active='true'] .book-tilt {
-    transform: translateY(-4px) rotate(-4deg);
+  [data-active='true'] .particles-burst {
+    transform: scale(1.12);
+    animation: preview-burst 900ms ease-out;
   }
   /* Paused rather than removed, so they stop where they are instead of snapping back. */
-  .book-float {
-    animation: preview-float 1.6s ease-in-out infinite alternate paused;
+  .particles-turn {
+    animation: preview-turn 3.2s ease-in-out infinite alternate paused;
+  }
+
+  .twinkle {
+    animation: preview-twinkle 2.6s ease-in-out infinite alternate;
+  }
+  .moon-aura {
+    transition: transform 900ms ease-out;
+  }
+  [data-active='true'] .moon-aura {
+    transform: scale(1.35);
+  }
+  .cast-glow {
+    animation: preview-cast 1s ease-in-out infinite alternate paused;
   }
   .sparkle {
     animation: preview-sparkle 900ms ease-in-out infinite alternate paused;
@@ -244,14 +262,44 @@
     animation-duration: 1200ms;
   }
 
-  [data-active='true'] :is(.orbit-boost, .book-float, .sparkle) {
+  [data-active='true'] :is(.particles-turn, .cast-glow, .sparkle) {
     animation-play-state: running;
   }
 }
 
-@keyframes preview-spin {
+/* Charge, then burst. Ends on the hover scale. */
+@keyframes preview-burst {
+  25% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes preview-turn {
+  from {
+    transform: rotateY(-20deg);
+  }
   to {
-    transform: rotate(360deg);
+    transform: rotateY(24deg);
+  }
+}
+
+@keyframes preview-twinkle {
+  to {
+    opacity: 0.25;
+  }
+}
+
+@keyframes preview-cast {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 1;
   }
 }
 
@@ -261,12 +309,6 @@
   }
   60% {
     transform: none;
-  }
-}
-
-@keyframes preview-float {
-  to {
-    transform: translateY(-5px);
   }
 }
 

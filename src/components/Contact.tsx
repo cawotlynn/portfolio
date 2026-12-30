@@ -11,7 +11,7 @@ export default function Contact() {
   const inked = useInView(emailRef, { once: true, amount: 1 })
 
   return (
-    <footer id="contact" className="page relative pt-12 pb-8 text-center lg:pt-16">
+    <footer id="contact" className="page relative pt-12 pb-16 text-center lg:pt-16 lg:pb-20">
       <SectionLabel number="04">Connect</SectionLabel>
       <h2 className="pt-2 leading-none">
         <TypedText
@@ -53,8 +53,6 @@ export default function Contact() {
           LinkedIn
         </a>
       </div>
-
-      <p className="mt-16 text-sm text-ink-soft">{profile.name}, Kuala Lumpur</p>
     </footer>
   )
 }

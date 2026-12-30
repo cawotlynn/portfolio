@@ -35,6 +35,14 @@ export function GridIcon() {
   )
 }
 
+export function CloseIcon() {
+  return (
+    <svg {...outline}>
+      <path d="M3 3l10 10M13 3L3 13" />
+    </svg>
+  )
+}
+
 export function ListIcon() {
   return (
     <svg {...outline}>
