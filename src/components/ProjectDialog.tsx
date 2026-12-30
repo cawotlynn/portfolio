@@ -73,7 +73,7 @@ export default function ProjectDialog({ project, open, onSelect, onClose }: Prop
               {project.title}
             </h2>
             <p className="mt-2 mb-6 leading-snug text-ink-soft">{project.short}</p>
-            <ProjectLinks project={project} large />
+            <ProjectLinks project={project} size="large" />
           </div>
         </header>
 
@@ -88,7 +88,7 @@ export default function ProjectDialog({ project, open, onSelect, onClose }: Prop
         </ul>
 
         <h3 className="mt-7 mb-3 font-serif text-2xl">Tech stack</h3>
-        <TechStack stack={project.stack} />
+        <TechStack stack={project.stack} className="gap-1.5 text-[0.8125rem]" />
 
         <div className="mt-10 border-t border-ink/20 pt-6">
           <h3 className="font-serif text-2xl">Other projects</h3>

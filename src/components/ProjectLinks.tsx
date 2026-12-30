@@ -4,7 +4,15 @@ import type { Project } from '../data/projects'
 // The whole card opens the details, so its links keep their clicks to themselves.
 const stop = (e: MouseEvent) => e.stopPropagation()
 
-export default function ProjectLinks({ project, large = false }: { project: Project; large?: boolean }) {
+const sizes = {
+  compact: { row: 'gap-2', button: 'btn-small px-3 text-[0.8125rem] whitespace-nowrap' },
+  small: { row: 'flex-wrap gap-3', button: 'btn-small' },
+  large: { row: 'gap-3', button: 'px-4 whitespace-nowrap lg:px-6' },
+}
+
+type Props = { project: Project; size?: keyof typeof sizes }
+
+export default function ProjectLinks({ project, size = 'small' }: Props) {
   const { title, demo, repo } = project
   if (!demo && !repo) return <p className="py-2 text-[0.9375rem] text-ink-soft">Not deployed yet</p>
 
@@ -14,7 +22,7 @@ export default function ProjectLinks({ project, large = false }: { project: Proj
   ]
 
   return (
-    <div className={`flex gap-3 ${large ? '' : 'flex-wrap'}`}>
+    <div className={`flex ${sizes[size].row}`}>
       {links.map(
         ({ href, label, style }) =>
           href && (
@@ -25,7 +33,7 @@ export default function ProjectLinks({ project, large = false }: { project: Proj
               rel="noreferrer"
               aria-label={`${label}, ${title}`}
               onClick={stop}
-              className={`btn ${large ? 'px-4 whitespace-nowrap lg:px-6' : 'btn-small'} ${style}`}
+              className={`btn ${sizes[size].button} ${style}`}
             >
               {label}
             </a>

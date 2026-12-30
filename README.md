@@ -20,8 +20,8 @@ My personal site, with four web projects you can preview, read about and try. I'
 | --- | --- | --- |
 | **Particle Field** | A sphere of 3,000 particles that you move, resize and burst with hand gestures over your webcam, or with mouse and touch. | [Demo](https://particles-field.netlify.app/) · [Code](https://github.com/cawotlynn/Particle-field) |
 | **The Hogwarts Book of Spells** | Say or type one of 25 spells and an owl drops off a scroll explaining what it does. One HTML file, no libraries. | [Demo](https://hogwarts-spellbook.netlify.app/) · [Code](https://github.com/cawotlynn/Hogwarts-Book-of-Spells) |
-| **Lesson & Worksheet Studio for Tutors** | Builds printable worksheets from the Malaysian syllabus in English, 中文 or both, with answer keys and a saved library. | [Demo](https://worksheet-studio-six.vercel.app/) · [Code](https://github.com/cawotlynn/worksheet-studio) |
-| **Flashcards App** | Turns notes, slides and screenshots into flashcards, then schedules reviews by how well you knew each one. | [Demo](https://flashcard-app-ten-psi.vercel.app/) · [Code](https://github.com/cawotlynn/flashcard-app) |
+| **Worksheet Studio** | Builds printable worksheets from the Malaysian syllabus in English, 中文 or both, with answer keys and a saved library. | [Demo](https://worksheet-studio-six.vercel.app/) · [Code](https://github.com/cawotlynn/worksheet-studio) |
+| **Flashcards** | Turns notes, slides and screenshots into flashcards, then schedules reviews by how well you knew each one. | [Demo](https://flashcard-app-ten-psi.vercel.app/) · [Code](https://github.com/cawotlynn/flashcard-app) |
 
 
 ## Highlights

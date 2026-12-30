@@ -1,8 +1,8 @@
 export default function TechStack({ stack, className = '' }: { stack: string[]; className?: string }) {
   return (
-    <ul aria-label="Built with" className={`flex flex-wrap gap-1.5 ${className}`}>
+    <ul aria-label="Built with" className={`flex flex-wrap ${className}`}>
       {stack.map((tech) => (
-        <li key={tech} className="rounded-sm border border-ink/40 px-2 py-0.5 text-[0.8125rem]">
+        <li key={tech} className="rounded-sm border border-ink/40 px-[0.6em] py-[0.15em]">
           {tech}
         </li>
       ))}

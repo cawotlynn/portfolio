@@ -53,7 +53,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/cawotlynn/Hogwarts-Book-of-Spells',
   },
   {
-    title: 'Lesson & Worksheet Studio for Tutors',
+    title: 'Worksheet Studio',
     summary:
       'A full-stack worksheet builder for Malaysian tutors (KSSR Primary 1–6 & KSSM Form 1–5, 11 subjects) with English/中文/Bilingual support, print-ready A4 PDF export, and a live Supabase library.',
     short: 'Printable KSSR and KSSM worksheets in English, 中文 or both.',
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     repo: 'https://github.com/cawotlynn/worksheet-studio',
   },
   {
-    title: 'Flashcards App',
+    title: 'Flashcards',
     summary:
       'Turn notes, slides and screenshots into flashcards, then flip through them and rate how well you knew each one. The ratings decide when a card is next due, and everything stays in your browser.',
     short: 'Turn notes, slides and screenshots into flashcards.',

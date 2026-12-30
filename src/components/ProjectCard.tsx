@@ -21,16 +21,16 @@ export default function ProjectCard({ project, onOpen }: Props) {
     >
       <ProjectMedia project={project} active={active} className="aspect-[16/9] border-b-[1.5px] border-ink" />
 
-      <div className="flex flex-1 flex-col p-5 sm:p-7">
-        <h3 className="font-serif text-[1.7rem] leading-tight sm:text-[2rem]">
+      <div className="flex flex-1 flex-col p-4 xl:p-5">
+        <h3 className="font-serif text-[1.4rem] leading-tight">
           <button type="button" aria-haspopup="dialog" className="cursor-pointer text-left">
             {title}
           </button>
         </h3>
-        <p className="mt-2.5 leading-relaxed text-ink-soft">{summary}</p>
-        <TechStack stack={stack} className="mt-5 mb-7" />
+        <p className="mt-2 text-sm leading-relaxed text-ink-soft sm:line-clamp-3">{summary}</p>
+        <TechStack stack={stack} className="mt-4 mb-5 gap-1 text-xs" />
         <div className="mt-auto">
-          <ProjectLinks project={project} />
+          <ProjectLinks project={project} size="compact" />
         </div>
       </div>
     </m.article>

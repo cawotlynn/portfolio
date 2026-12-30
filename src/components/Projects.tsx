@@ -58,7 +58,7 @@ export default function Projects() {
           transition={{ duration: 0.28, ease: 'easeOut' }}
           className={
             view === 'grid'
-              ? 'mt-10 grid gap-7 md:auto-rows-fr md:grid-cols-2 lg:mt-12 lg:gap-9'
+              ? 'mt-10 grid gap-6 sm:auto-rows-fr sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-5 xl:gap-6'
               : 'mt-10 divide-y divide-ink/20 border-y border-ink/20 lg:mt-12'
           }
         >
