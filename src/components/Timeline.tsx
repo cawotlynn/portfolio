@@ -37,7 +37,7 @@ export default function Timeline() {
               </p>
               <span className="h-px w-40 bg-ink/20">
                 <span
-                  className="block h-[3px] origin-left -translate-y-px bg-maroon transition-transform duration-500"
+                  className="block h-[3px] origin-left -translate-y-px bg-accent transition-transform duration-500"
                   style={{ transform: `scaleX(${(active + 1) / timeline.length})` }}
                 />
               </span>
@@ -57,13 +57,13 @@ export default function Timeline() {
             {year !== timeline[i - 1]?.year && (
               <p
                 aria-hidden
-                className="mb-5 font-serif text-[5rem] leading-[0.9] tracking-[-0.04em] text-maroon md:hidden"
+                className="mb-5 font-serif text-[5rem] leading-[0.9] tracking-[-0.04em] text-accent md:hidden"
               >
                 {year}
               </p>
             )}
             <p className="text-[0.9375rem] text-ink-soft">{dates}</p>
-            <h3 className="mt-2 font-serif text-[1.75rem] leading-tight transition-colors duration-300 md:group-data-[active=true]:text-maroon lg:text-[2.375rem]">
+            <h3 className="mt-2 font-serif text-[1.75rem] leading-tight transition-colors duration-300 md:group-data-[active=true]:text-accent lg:text-[2.375rem]">
               {title}
             </h3>
             <p className="mt-2 font-medium">{place}</p>

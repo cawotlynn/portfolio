@@ -19,13 +19,16 @@ React 19, TypeScript, Vite, Tailwind CSS v4 (no config file; theme tokens are in
 
 ## Page order
 
-Nav, Hero (keycaps), Ticker, Projects, Timeline, Skills (globe), Contact. AboutPanel is a native `<dialog>` holding the flip portrait, bio and taped note.
+Nav, Cover (sunset landscape), Intro (keycaps, buttons), Ticker, Projects, Timeline, Skills (globe), Contact. AboutPanel is a native `<dialog>` holding the flip portrait, bio and taped note.
 
 ## Design rules
 
-- Palette: paper `#FAF7F2`, sand bands `#F2ECE1`, ink `#1C1917`, maroon `#6E1B2A`, with blush and buttercream as small accents. Light mode only.
-- Type: Pinyon Script (maroon script accents), Hina Mincho (headings), Inter (body, buttons).
-- Tactile look: 1.5px ink outlines and hard offset shadows on buttons and cards, which press down on hover and click. Timeline and skill rows stay unboxed, with hairline dividers.
+- Sunset scroll: golden hour (Cover), last light (Intro, Projects), dusk (Timeline), starry night (Skills, Contact). `useSkyProgress` sets `--progress` on `[data-progress]` elements only (the sky and the landscape), because on `<html>` it restyles the whole page every frame. `Sky.tsx` cross-fades still gradients.
+- The cover holds only a small welcome line, the name, tagline and scroll cue, kept small so the landscape leads. `Landscape.tsx` draws the scene twice, day and night, and fades between them while the sun sinks behind. Clouds and birds sit behind its mountains. It reaches past the cover so the hills melt into the intro.
+- Text and surfaces swap from day to night on a short timer between the cover and the intro, not with the scroll, so text is never stuck half way. Use the tokens (`ink`, `ink-soft`, `accent`, `on-accent`, `glass`, `card`, `paper`), never fixed colours. New colour tokens need a day and a night value and an `@property`.
+- The accent is plum `#6b1f3a` by day and amber `#f8c17c` by night. Sections have no background of their own.
+- Type: Pinyon Script (accent-coloured script words), Hina Mincho (headings), Inter (body, buttons).
+- Frosted look: see-through glass, hairline edges and soft shadows on buttons and cards, which rise a little on hover and settle on click. No hard black outlines or offset shadows, except on the keycaps and inside project previews. Timeline and skill rows stay unboxed, with hairline dividers.
 - Don't bring back: glowing blobs, neon gradients, status pills, icons in tinted circles, botanical doodles, "+" corner marks, or the same fade-up on every element.
 - Pinyon Script has long swashes. Never put it inside `overflow: hidden`.
 

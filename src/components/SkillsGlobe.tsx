@@ -13,7 +13,15 @@ const CAMERA_Z = 8.6
 const COMPACT_WIDTH = 520 // px; below this, tiles are drawn larger so they stay readable
 const COMPACT_TILE_SCALE = 1.3
 const DRAG_THRESHOLD = 6 // px before a press counts as a drag
-const COLORS = { paper: '#fffdf9', ink: '#1c1917', maroon: '#6e1b2a' }
+/** The sky is always dark by the time the globe is on screen. */
+const COLORS = {
+  tile: 'rgb(37 44 92 / 0.86)',
+  edge: 'rgb(190 200 255 / 0.5)',
+  text: '#f4f1ea',
+  lit: '#f8c17c',
+  litText: '#24142a',
+  line: '#a9b4ff',
+}
 
 type Props = {
   running: boolean
@@ -221,20 +229,34 @@ function Tile({ name, position, highlighted, scale: baseScale, drag, onHighlight
   )
 }
 
+const MERIDIANS = [0, 1, 2, 3].map((k) => (k / 4) * Math.PI)
+const PARALLELS = [-0.6, 0, 0.6]
+
+type GlowProps = { radius: number; rotation: [number, number, number]; y?: number }
+
+/** Soft light around one line of the globe: two see-through tubes, one inside the other. */
+function Glow({ radius, rotation, y = 0 }: GlowProps) {
+  return [0.022, 0.05].map((thickness) => (
+    <mesh key={thickness} position={[0, y, 0]} rotation={rotation} raycast={() => null}>
+      <torusGeometry args={[radius, thickness, 6, 96]} />
+      <meshBasicMaterial color={COLORS.line} transparent opacity={0.07} depthWrite={false} />
+    </mesh>
+  ))
+}
+
 /** Faint latitude and longitude lines that hold the tiles together as a globe. */
 function Graticule() {
   const lines = useMemo(() => {
     const circle = (point: (angle: number) => [number, number, number]) =>
       Array.from({ length: 97 }, (_, i) => point((i / 96) * Math.PI * 2))
-    const meridians = [0, 1, 2, 3].map((k) => {
-      const turn = (k / 4) * Math.PI
-      return circle((a) => [
+    const meridians = MERIDIANS.map((turn) =>
+      circle((a) => [
         Math.cos(a) * Math.cos(turn) * RADIUS,
         Math.sin(a) * RADIUS,
         Math.cos(a) * Math.sin(turn) * RADIUS,
-      ])
-    })
-    const parallels = [-0.6, 0, 0.6].map((latitude) =>
+      ]),
+    )
+    const parallels = PARALLELS.map((latitude) =>
       circle((a) => [
         Math.cos(a) * Math.cos(latitude) * RADIUS,
         Math.sin(latitude) * RADIUS,
@@ -244,9 +266,24 @@ function Graticule() {
     return [...meridians, ...parallels]
   }, [])
 
-  return lines.map((points, i) => (
-    <Line key={i} points={points} color={COLORS.maroon} lineWidth={1} transparent opacity={0.2} depthWrite={false} />
-  ))
+  return (
+    <>
+      {lines.map((points, i) => (
+        <Line key={i} points={points} color={COLORS.line} lineWidth={1} transparent opacity={0.32} depthWrite={false} />
+      ))}
+      {MERIDIANS.map((turn) => (
+        <Glow key={turn} radius={RADIUS} rotation={[0, -turn, 0]} />
+      ))}
+      {PARALLELS.map((latitude) => (
+        <Glow
+          key={latitude}
+          radius={RADIUS * Math.cos(latitude)}
+          y={RADIUS * Math.sin(latitude)}
+          rotation={[Math.PI / 2, 0, 0]}
+        />
+      ))}
+    </>
+  )
 }
 
 /** Evenly spread points on a sphere (Fibonacci lattice, as in my Particle Field project). */
@@ -266,12 +303,12 @@ function drawTile(label: string, highlighted: boolean) {
   const ctx = canvas.getContext('2d')!
   ctx.beginPath()
   ctx.roundRect(6, 6, canvas.width - 12, canvas.height - 12, 22)
-  ctx.fillStyle = highlighted ? COLORS.maroon : COLORS.paper
+  ctx.fillStyle = highlighted ? COLORS.lit : COLORS.tile
   ctx.fill()
   ctx.lineWidth = 4
-  ctx.strokeStyle = COLORS.ink
+  ctx.strokeStyle = highlighted ? COLORS.lit : COLORS.edge
   ctx.stroke()
-  ctx.fillStyle = highlighted ? COLORS.paper : COLORS.ink
+  ctx.fillStyle = highlighted ? COLORS.litText : COLORS.text
   ctx.font = '78px "Hina Mincho", serif'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'

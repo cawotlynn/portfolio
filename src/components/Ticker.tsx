@@ -30,7 +30,7 @@ export default function Ticker() {
       aria-hidden
       onPointerEnter={() => (hovered.current = true)}
       onPointerLeave={() => (hovered.current = false)}
-      className="relative z-10 overflow-hidden bg-maroon py-4 text-paper select-none lg:py-[1.125rem]"
+      className="relative z-10 overflow-hidden border-y border-ink/10 bg-glass py-4 text-ink select-none lg:py-[1.125rem]"
     >
       <m.div ref={track} style={{ x }} className="flex w-max">
         {Array.from({ length: COPIES }, (_, copy) => (
@@ -41,7 +41,7 @@ export default function Ticker() {
                 className="flex items-center text-sm font-medium tracking-[0.16em] whitespace-nowrap uppercase"
               >
                 {item}
-                <span className="mx-7 size-1.5 rounded-full bg-[#dcaaa4]" />
+                <span className="mx-7 size-1.5 rounded-full bg-accent/70" />
               </span>
             ))}
           </div>

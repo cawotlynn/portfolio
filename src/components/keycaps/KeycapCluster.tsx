@@ -5,14 +5,14 @@ import Keycap, { KeyShadow, type KeyData } from './Keycap'
 
 // Back row first, so nearer keys are painted over the ones behind them.
 const KEYS: KeyData[] = [
-  { label: 'H', tone: 'maroon', x: 0.95, y: 0, w: 1, d: 1 },
+  { label: 'H', tone: 'plum', x: 0.95, y: 0, w: 1, d: 1 },
   { label: 'I', tone: 'cream', x: 2.05, y: 0, w: 1, d: 1 },
-  { label: 'I', tone: 'butter', x: 0.45, y: 1.12, w: 1, d: 1 },
-  { label: '’', tone: 'burgundy', x: 1.55, y: 1.12, w: 0.66, d: 1 },
-  { label: 'M', tone: 'blush', x: 2.31, y: 1.12, w: 1.12, d: 1 },
-  { label: 'L', tone: 'blush', x: 0, y: 2.24, w: 1, d: 1 },
-  { label: 'Y', tone: 'maroon', x: 1.1, y: 2.24, w: 1, d: 1 },
-  { label: 'N', tone: 'butter', x: 2.2, y: 2.24, w: 1, d: 1 },
+  { label: 'I', tone: 'apricot', x: 0.45, y: 1.12, w: 1, d: 1 },
+  { label: '’', tone: 'terracotta', x: 1.55, y: 1.12, w: 0.66, d: 1 },
+  { label: 'M', tone: 'peach', x: 2.31, y: 1.12, w: 1.12, d: 1 },
+  { label: 'L', tone: 'peach', x: 0, y: 2.24, w: 1, d: 1 },
+  { label: 'Y', tone: 'plum', x: 1.1, y: 2.24, w: 1, d: 1 },
+  { label: 'N', tone: 'apricot', x: 2.2, y: 2.24, w: 1, d: 1 },
   { label: 'N', tone: 'cream', x: 3.3, y: 2.24, w: 1, d: 1 },
 ]
 const TILE = { x: 3.3, y: -0.12, w: 0.78, d: 0.7 }
@@ -35,7 +35,7 @@ export default function KeycapCluster() {
     bobs.forEach((bob, i) => bob.set(Math.sin(time / 950 + i * 0.75) * (i < KEYS.length ? 2.4 : 5)))
   })
 
-  // Typing H, I, M, L, Y, N or ' presses the matching keys while the cover is on screen.
+  // Typing H, I, M, L, Y, N or ' presses the matching keys while the keycaps are on screen.
   useEffect(() => {
     if (!inView) return
     const down = (e: KeyboardEvent) => {
@@ -129,9 +129,9 @@ export default function KeycapCluster() {
 function CodeTile() {
   const paths = bodyPaths(TILE, 0, 13)
   return (
-    <g stroke="#1c1917" strokeWidth={1.8} strokeLinejoin="round">
-      <path d={paths.body} fill="#6e1b2a" />
-      <path d={topPath(TILE, 13)} fill="#fffdf9" />
+    <g stroke="#3a1428" strokeWidth={1.4} strokeLinejoin="round">
+      <path d={paths.body} fill="#cf6244" />
+      <path d={topPath(TILE, 13)} fill="#fffaf0" />
       <path
         transform={topMatrix(TILE, 13)}
         d="M-9 -6L-15 0L-9 6M9 -6L15 0L9 6M3 -8L-3 8"
@@ -147,9 +147,9 @@ function Sparkle({ x, y, size }: { x: number; y: number; size: number }) {
   const [r, q] = [size, size * 0.2]
   const star = `M0 ${-r}Q${q} ${-q} ${r} 0Q${q} ${q} 0 ${r}Q${-q} ${q} ${-r} 0Q${-q} ${-q} 0 ${-r}Z`
   return (
-    <g transform={`translate(${x} ${y}) rotate(12)`} stroke="#1c1917" strokeWidth={1.8} strokeLinejoin="round">
-      <path d={star} transform={`translate(${size * 0.14} ${size * 0.2})`} fill="#6e1b2a" />
-      <path d={star} fill="#f7f0dc" />
+    <g transform={`translate(${x} ${y}) rotate(12)`} stroke="#3a1428" strokeWidth={1.4} strokeLinejoin="round">
+      <path d={star} transform={`translate(${size * 0.14} ${size * 0.2})`} fill="#cf6244" />
+      <path d={star} fill="#ffe0a8" />
     </g>
   )
 }

@@ -19,7 +19,7 @@ export default function ProjectMedia({ project, active, className }: Props) {
   const Preview = previews[project.preview]
 
   return (
-    <div aria-hidden data-active={active} className={`relative overflow-hidden bg-sand ${className}`}>
+    <div aria-hidden data-active={active} className={`relative overflow-hidden ${className}`}>
       <Preview />
     </div>
   )

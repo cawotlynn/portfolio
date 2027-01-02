@@ -17,7 +17,7 @@ export default function FlipPortrait() {
         className="flip arch"
       >
         <span className="flip-inner">
-          <span className="flip-face arch block border-[1.5px] border-ink bg-card p-2.5">
+          <span className="flip-face arch block border border-ink/15 bg-card p-2.5">
             <img
               src={portraitLarge}
               srcSet={`${portraitSmall} 480w, ${portraitLarge} 880w`}
@@ -30,13 +30,13 @@ export default function FlipPortrait() {
             />
           </span>
 
-          <span className="flip-face flip-back arch block border-[1.5px] border-maroon bg-note p-2.5">
-            <span className="arch flex h-full flex-col items-center justify-center border border-maroon/50 px-[9%] pt-[16%] pb-[6%] text-center">
+          <span className="flip-face flip-back arch block border border-accent/40 bg-note p-2.5">
+            <span className="arch flex h-full flex-col items-center justify-center border border-accent/50 px-[9%] pt-[16%] pb-[6%] text-center">
               <span className="font-serif text-[7.4cqw] leading-none">Behind the</span>
-              <span className="font-script text-[15.7cqw] mt-[0.12em] leading-[0.95] text-maroon">code</span>
+              <span className="font-script text-[15.7cqw] mt-[0.12em] leading-[0.95] text-accent">code</span>
               {profile.behindTheCode.map(({ label, text }) => (
-                <span key={label} className="mt-[6%] block w-full border-t border-dashed border-maroon/40 pt-[6%]">
-                  <span className="block font-serif text-lg leading-tight text-maroon">{label}</span>
+                <span key={label} className="mt-[6%] block w-full border-t border-dashed border-accent/40 pt-[6%]">
+                  <span className="block font-serif text-lg leading-tight text-accent">{label}</span>
                   <span className="mt-0.5 block text-sm leading-snug text-balance">{text}</span>
                 </span>
               ))}
@@ -45,7 +45,7 @@ export default function FlipPortrait() {
         </span>
       </button>
 
-      <p aria-hidden className="mt-3 pr-3 text-right font-script text-[1.75rem] leading-none text-maroon">
+      <p aria-hidden className="mt-3 pr-3 text-right font-script text-[1.75rem] leading-none text-accent">
         {flipped ? 'click to flip back' : 'click to flip'}
       </p>
       <p role="status" className="sr-only">

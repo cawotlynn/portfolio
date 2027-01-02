@@ -28,7 +28,7 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="band">
+    <section id="projects">
       <div className="page py-14 lg:py-20">
         <SectionLabel number="01">Projects</SectionLabel>
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-6">

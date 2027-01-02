@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-/** Id of the section crossing a line just above mid-screen, or null while the cover is showing. */
+/** Id of the section crossing a line just above mid-screen, or null while the cover or intro is showing. */
 export function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState<string | null>(null)
 

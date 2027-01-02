@@ -81,7 +81,7 @@ export default function ProjectDialog({ project, open, onSelect, onClose }: Prop
         <p className="mt-2 leading-relaxed">{project.overview}</p>
 
         <h3 className="mt-7 font-serif text-2xl">Key features</h3>
-        <ul className="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed marker:text-maroon">
+        <ul className="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed marker:text-accent">
           {project.features.map((feature) => (
             <li key={feature}>{feature}</li>
           ))}
@@ -111,7 +111,7 @@ function Preview({ project }: { project: Project }) {
   const { active, handlers } = useCardPointer()
   return (
     <div {...handlers}>
-      <ProjectMedia project={project} active={active} className="aspect-[16/9] rounded-lg border-[1.5px] border-ink" />
+      <ProjectMedia project={project} active={active} className="aspect-[16/9] rounded-xl border border-ink/15" />
     </div>
   )
 }
@@ -123,12 +123,12 @@ function MiniCard({ project, onSelect }: { project: Project; onSelect: () => voi
       type="button"
       {...handlers}
       onClick={onSelect}
-      className="ink-card flex h-full w-full cursor-pointer items-center overflow-hidden rounded-lg bg-card text-left [--lift:3px] sm:flex-col sm:items-stretch"
+      className="ink-card flex h-full w-full cursor-pointer items-center overflow-hidden rounded-xl text-left sm:flex-col sm:items-stretch"
     >
       <ProjectMedia
         project={project}
         active={active}
-        className="aspect-[16/9] w-28 shrink-0 border-r-[1.5px] border-ink sm:w-full sm:border-r-0 sm:border-b-[1.5px]"
+        className="aspect-[16/9] w-28 shrink-0 border-r border-ink/15 sm:w-full sm:border-r-0 sm:border-b"
       />
       <span className="px-3.5 py-2.5 text-[0.9375rem] leading-snug font-medium">{project.title}</span>
     </button>

@@ -50,3 +50,11 @@ export function ListIcon() {
     </svg>
   )
 }
+
+export function ChevronDownIcon() {
+  return (
+    <svg {...outline}>
+      <path d="M3 6l5 5 5-5" />
+    </svg>
+  )
+}

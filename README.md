@@ -26,6 +26,7 @@ My personal site, with four web projects you can preview, read about and try. I'
 
 ## Highlights
 
+- **Sunset scroll:** the cover is an SVG landscape. As you scroll, the sun sinks behind the mountains and the sky fades from golden hour to a starry night. Only `transform` and `opacity` change.
 - **Animated project previews:** each card has a miniature of the real app, drawn in SVG and CSS. There are no videos, image files or JavaScript animation loops, and only `transform` and `opacity` move.
 - **A sphere without WebGL:** the Particle Field preview places 900 dots in 14 flat layers, and CSS 3D transforms turn them as one sphere.
 - **Project details pop-up:** clicking a card opens a native `<dialog>` with an overview, key features and a switcher for the other projects. It works with a keyboard and becomes a full-height sheet on phones.
@@ -59,7 +60,8 @@ npm run dev
 | Project previews | `src/components/previews/` |
 | Timeline | `src/data/timeline.ts` |
 | Skills and captions | `src/data/skills.ts` |
-| Hero keycaps | `KEYS` in `src/components/keycaps/KeycapCluster.tsx` |
+| Cover landscape | `src/components/Landscape.tsx` |
+| Keycaps | `KEYS` in `src/components/keycaps/KeycapCluster.tsx` |
 | Colours and fonts | `@theme` at the top of `src/index.css` |
 | Resume | `public/Song_Tung_Lynn_CV.pdf` (keep the name) |
 

@@ -22,7 +22,7 @@ export default function Skills() {
   const current = skills.find((skill) => skill.name === highlight?.name)
 
   return (
-    <section ref={ref} id="skills" className="band">
+    <section ref={ref} id="skills">
       <div className="page py-12 lg:py-16">
         <SectionLabel number="03">Toolkit</SectionLabel>
         <div
@@ -52,7 +52,7 @@ export default function Skills() {
                 <p aria-live="polite" className="mt-1 min-h-18 px-6 text-center text-balance sm:min-h-12 md:px-0">
                   {current ? (
                     <>
-                      <span className="font-medium text-maroon">{current.name}</span> — {current.note}
+                      <span className="font-medium text-accent">{current.name}</span> — {current.note}
                     </>
                   ) : (
                     <span className="text-ink-soft">
@@ -95,7 +95,7 @@ function SkillList({ highlight, onHighlight }: SkillListProps) {
                     onBlur={() => onHighlight(null)}
                     onClick={show}
                     className={`cursor-pointer py-1 font-serif text-xl transition-colors lg:text-[1.375rem] ${
-                      highlight?.name === name ? 'text-maroon' : ''
+                      highlight?.name === name ? 'text-accent' : ''
                     }`}
                   >
                     {name}

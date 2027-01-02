@@ -33,7 +33,7 @@ export const skillGroups: { title: string; skills: Skill[] }[] = [
 
 export const skills = skillGroups.flatMap((group) => group.skills)
 
-/** The maroon strip under the hero. */
+/** The moving strip under the hero. */
 export const tickerItems = [
   'Python',
   'Java (JDK 25)',

@@ -1,21 +1,135 @@
 @import 'tailwindcss';
 
+/*
+ * Sunset scroll. useSkyProgress sets:
+ *   --progress  on the sky and the cover's landscape only, 0 (golden hour) to 1 (night). It changes every frame, and on <html>
+ *               it would make the browser restyle the whole page each time.
+ *   data-sky    on <html>, "day" or "night". Turns --night from 0 to 1, swapping text from dark to light.
+ *   data-dusk   on <html>, near the swap. Turns --dusk from 0 to 1, for full contrast on a mid-toned sky.
+ * The two attributes change on a timer, not on scroll, so nobody can stop halfway on unreadable text.
+ */
+/* Not inherited, so that the browser doesn't restyle every star. Direct children of [data-progress] ask for it. */
+@property --progress {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --night {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --dusk {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Registered as colours so each mix is worked out once, on <html>, and not again for every element. */
+@property --color-ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --color-ink-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --color-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --color-on-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --color-paper {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --color-card {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --color-note {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --color-glass {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --color-marker {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --color-shadow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+
+:root {
+  --n: calc(var(--night) * 100%);
+  --d: calc(var(--dusk) * 100%);
+  /* Six steps rather than every frame, because each one recolours the whole page. */
+  transition:
+    --night 300ms steps(6),
+    --dusk 300ms steps(6);
+}
+
+:root[data-dusk='true'] {
+  --dusk: 1;
+}
+
+:root[data-sky='night'] {
+  --night: 1;
+}
+
 @theme {
-  --color-paper: #faf7f2;
-  --color-sand: #f2ece1;
-  --color-ink: #1c1917;
-  --color-ink-soft: #57504b;
-  --color-card: #fffdf9;
-  --color-note: #f7f0dc;
-  --color-blush: #e9b9b0;
-  --color-maroon: #6e1b2a;
-  --color-maroon-dark: #551420;
+  --color-ink: color-mix(
+    in oklab,
+    color-mix(in oklab, #1f1614, #0b0506 var(--d)),
+    color-mix(in oklab, #f4f1ea, #ffffff var(--d)) var(--n)
+  );
+  --color-ink-soft: color-mix(
+    in oklab,
+    color-mix(in oklab, #4a302e, #12080a var(--d)),
+    color-mix(in oklab, #c3c5dc, #fffaf4 var(--d)) var(--n)
+  );
+  /* Plum by day, amber by night. */
+  --color-accent: color-mix(
+    in oklab,
+    color-mix(in oklab, #6b1f3a, #2e0a18 var(--d)),
+    color-mix(in oklab, #f8c17c, #ffebcb var(--d)) var(--n)
+  );
+  --color-on-accent: color-mix(in oklab, #fff6ec, #24142a var(--n));
+
+  /* Solid surfaces, for the pop-ups. */
+  --color-paper: color-mix(in oklab, #fff3e6, #171d3d var(--n));
+  --color-card: color-mix(in oklab, #fffaf4, #232a55 var(--n));
+  --color-note: color-mix(in oklab, #ffe8c8, #2d2a58 var(--n));
+  /* See-through surface, for anything that sits on the sky. */
+  --color-glass: color-mix(in oklab, rgb(255 249 241 / 0.58), rgb(24 27 64 / 0.5) var(--n));
+  --color-marker: color-mix(in oklab, rgb(240 138 104 / 0.55), rgb(248 193 124 / 0.38) var(--n));
 
   --font-script: 'Pinyon Script', cursive;
   --font-serif: 'Hina Mincho', serif;
   --font-sans: 'Inter Variable', system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(110 27 42 / 0.04), 0 18px 40px -24px rgb(28 25 23 / 0.28);
+  --color-shadow: color-mix(in oklab, rgb(92 30 48 / 0.5), rgb(3 5 20 / 0.85) var(--n));
+  --shadow-card: 0 20px 44px -22px var(--color-shadow);
+  --shadow-button: 0 8px 18px -10px var(--color-shadow);
 }
 
 @layer base {
@@ -24,8 +138,12 @@
     scroll-padding-top: 4rem;
   }
 
+  /* Only seen when scrolling past the ends of the page. */
+  html {
+    background: color-mix(in oklab, #b596d6, #0b1026 var(--n));
+  }
+
   body {
-    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -33,7 +151,7 @@
     position: relative;
   }
 
-  /* Barely visible paper grain. It scrolls with the page, like real paper. */
+  /* Barely visible grain. It also hides banding in the sky. */
   body::after {
     content: '';
     position: absolute;
@@ -45,13 +163,13 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-maroon);
+    outline: 2px solid var(--color-accent);
     outline-offset: 4px;
   }
 
   ::selection {
-    background: var(--color-maroon);
-    color: var(--color-paper);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -77,41 +195,290 @@
     padding-inline: clamp(1.25rem, 5vw, 4rem);
   }
 
-  /* Tinted section with hairlines above and below. */
-  .band {
-    background: var(--color-sand);
-    border-block: 1px solid rgb(28 25 23 / 0.2);
+  /* The sky: still gradients, each fading in over the last. */
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    height: 100lvh;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, #b596d6, #e79cc0 20%, #ffa99c 38%, #ffc48e 54%, #ffe3b0 72%);
+  }
+
+  [data-progress] > * {
+    --progress: inherit;
+  }
+
+  .sky-layer,
+  .sky-stars,
+  .sky-twinkle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .sky-sunset {
+    background: linear-gradient(180deg, #a077b8, #d97d9f 28%, #ffa87a 55%, #d0685a);
+    opacity: clamp(0, var(--progress) / 0.13, 1);
+  }
+
+  /* The last light. Equally bright all over, like the next one, because text changes colour here. */
+  .sky-ember {
+    background: linear-gradient(180deg, #845ea0, #ab4f71 55%, #b54d3d);
+    opacity: clamp(0, (var(--progress) - 0.08) / 0.17, 1);
+  }
+
+  /* Every colour here is equally bright, so dark and light text both read on it. */
+  .sky-dusk {
+    background: linear-gradient(180deg, #77719e, #8b6b92 55%, #a36377);
+    opacity: clamp(0, (var(--progress) - 0.3) / 0.18, 1);
+  }
+
+  .sky-twilight {
+    background: linear-gradient(180deg, #373663, #54477a 60%, #65446f);
+    opacity: clamp(0, (var(--progress) - 0.48) / 0.13, 1);
+  }
+
+  .sky-night {
+    background: linear-gradient(180deg, #0b1026, #161d3a 60%, #1f2750);
+    opacity: clamp(0, (var(--progress) - 0.65) / 0.3, 1);
+  }
+
+  .sky-stars {
+    opacity: clamp(0, (var(--progress) - 0.45) / 0.3, 0.85);
+    translate: 0 calc(var(--progress) * -3vh);
+  }
+
+  .sky-twinkle {
+    animation: twinkle 4.5s ease-in-out infinite alternate;
+  }
+
+  .sky-twinkle + .sky-twinkle {
+    animation-delay: -4.5s;
+  }
+
+  /* No need to animate stars that can't be seen. */
+  [data-sky='day'] .sky-twinkle {
+    animation-play-state: paused;
+  }
+
+  /* The cover's scene. It reaches past the cover, and fades out at the top of the intro. */
+  .landscape {
+    position: absolute;
+    inset: 0 0 -24svh;
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .scene {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: max(100%, 72svh);
+    height: 64svh;
+    margin-left: calc(max(100%, 72svh) / -2);
+  }
+
+  .scene-night {
+    opacity: clamp(0, var(--progress) / 0.2, 1);
+    will-change: opacity;
+  }
+
+  /* Starts just above the mountains and is fully behind them by the time the cover is half gone. */
+  .sun {
+    --size: clamp(7rem, 21svh, 13rem);
+    position: absolute;
+    top: 57svh;
+    left: 50%;
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #fffdf0, #ffeeb4 55%, #ffd27f);
+    translate: 0 calc(var(--progress) * 150svh);
+    /* The glow is wider than the hills, so it goes out once the sun is down. */
+    opacity: clamp(0, (0.23 - var(--progress)) / 0.08, 1);
+    will-change: transform, opacity;
+  }
+
+  /* A phone on its side: a smaller, lower sun stays clear of the words. */
+  @media (max-height: 30rem) {
+    .sun {
+      --size: 15svh;
+      top: 62svh;
+    }
+  }
+
+  /* Glow around the sun. */
+  .sun::before {
+    content: '';
+    position: absolute;
+    inset: -130%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(255 240 190 / 0.85) 25%, rgb(255 214 140 / 0.4) 50%, transparent);
+  }
+
+  /* Clouds and birds. They go dim with the daylight, and are gone once the sun is down. */
+  .cover-life {
+    position: absolute;
+    inset: 0;
+    opacity: clamp(0, 1 - var(--progress) / 0.19, 1);
+  }
+
+  [data-sky='night'] .cover-life {
+    visibility: hidden;
+  }
+
+  .cloud {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    width: clamp(8rem, 19vw, 19rem);
+    animation: drift 38s ease-in-out infinite alternate;
+  }
+
+  .cloud:nth-child(1) {
+    --top: 15svh;
+    --left: 4%;
+  }
+
+  .cloud:nth-child(2) {
+    --top: 11svh;
+    --left: 76%;
+    animation-duration: 46s;
+    animation-direction: alternate-reverse;
+  }
+
+  /* Mirrored, so they don't all look alike. */
+  .cloud:nth-child(2),
+  .cloud:nth-child(3) {
+    scale: -1 1;
+  }
+
+  .cloud:nth-child(3) {
+    --top: 38svh;
+    --left: 15%;
+    width: clamp(6.5rem, 14vw, 14rem);
+    animation-duration: 54s;
+    animation-direction: alternate-reverse;
+  }
+
+  .cloud:nth-child(4) {
+    --top: 35svh;
+    --left: 69%;
+    width: clamp(6rem, 12vw, 12rem);
+    animation-duration: 42s;
+  }
+
+  /* On phones the name fills the width, so the clouds keep to the edges. */
+  @media (max-width: 40rem) {
+    .cloud:nth-child(1) {
+      --top: 32svh;
+      --left: -12%;
+    }
+
+    .cloud:nth-child(2) {
+      --top: 7.5svh;
+      --left: 72%;
+    }
+
+    .cloud:nth-child(3) {
+      --top: 46svh;
+      --left: -9%;
+    }
+
+    .cloud:nth-child(4) {
+      --top: 37svh;
+      --left: 77%;
+    }
+  }
+
+  /* Without animation the flock rests at the right of the sun. */
+  .birds {
+    position: absolute;
+    top: 45svh;
+    left: 0;
+    transform: translateX(64vw);
+    animation: glide 75s linear -18s infinite;
+  }
+
+  .bird {
+    position: absolute;
+    overflow: visible;
+    fill: none;
+    stroke: #5a2748;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.62;
+    animation: flap 2.6s ease-in-out infinite;
+  }
+
+  .bird:nth-child(2) {
+    animation-duration: 2.2s;
+    animation-delay: -0.9s;
+  }
+
+  .bird:nth-child(3) {
+    animation-duration: 2.9s;
+    animation-delay: -1.7s;
+  }
+
+  .bird:nth-child(4) {
+    animation-duration: 2.4s;
+    animation-delay: -0.4s;
+  }
+
+  .scroll-cue {
+    animation: scroll-cue 1.6s ease-in-out infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* It fades where it is instead of sinking. */
+    .sun {
+      translate: none;
+      opacity: clamp(0, 1 - var(--progress) / 0.18, 1);
+    }
   }
 
   /*
-   * Tactile surfaces: ink outline and a hard offset shadow. On hover they sink
-   * halfway into the shadow, and all the way when pressed. `translate` is used
-   * so that it doesn't fight Framer Motion, which owns `transform`.
+   * Frosted surfaces with a hairline edge. They rise a little on hover and settle when pressed.
+   * `translate` is used so that it doesn't fight Framer Motion, which owns `transform`.
    */
   .btn,
+  .ink-card,
+  .toggle {
+    border: 1px solid color-mix(in oklab, var(--color-ink) 16%, transparent);
+    background-color: var(--color-glass);
+    box-shadow: var(--shadow-button);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn,
   .ink-card {
-    --lift: 4px;
-    border: 1.5px solid var(--color-ink);
-    box-shadow: var(--lift) var(--lift) 0 var(--color-ink);
     transition:
-      translate 140ms ease-out,
-      box-shadow 140ms ease-out,
-      background-color 140ms;
+      translate 180ms ease-out,
+      box-shadow 180ms ease-out;
   }
 
   .ink-card {
-    --lift: 6px;
+    box-shadow: var(--shadow-card);
   }
 
-  .btn:hover,
   .press-area:hover .ink-card {
-    translate: calc(var(--lift) / 2) calc(var(--lift) / 2);
-    box-shadow: calc(var(--lift) / 2) calc(var(--lift) / 2) 0 var(--color-ink);
+    translate: 0 -4px;
   }
 
-  .btn:active {
-    translate: var(--lift) var(--lift);
-    box-shadow: 0 0 0 var(--color-ink);
+  .btn:hover {
+    translate: 0 -2px;
+  }
+
+  .btn:active,
+  .press-area:active .ink-card {
+    translate: 0 0;
   }
 
   .btn {
@@ -131,32 +498,25 @@
   }
 
   .btn-small {
-    --lift: 3px;
     padding: 0.45rem 1.05rem;
     font-size: 0.875rem;
   }
 
   .btn-primary {
-    background: var(--color-maroon);
-    color: var(--color-paper);
-  }
-
-  .btn-outline {
-    background: var(--color-card);
+    border-color: transparent;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .btn-outline:hover {
-    background: var(--color-note);
+    background-color: color-mix(in oklab, var(--color-glass), var(--color-card) 55%);
   }
 
   /* Grid / List switch. */
   .toggle {
     display: flex;
     overflow: hidden;
-    border: 1.5px solid var(--color-ink);
     border-radius: 9999px;
-    background: var(--color-card);
-    box-shadow: 3px 3px 0 var(--color-ink);
   }
 
   .toggle button {
@@ -192,8 +552,10 @@
     max-height: none;
     overflow: hidden auto;
     overscroll-behavior: contain;
-    border-left: 1.5px solid var(--color-ink);
-    background: var(--color-paper);
+    border-left: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+    background: color-mix(in oklab, var(--color-paper) 88%, transparent);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
     color: var(--color-ink);
     translate: 100% 0;
     transition:
@@ -203,7 +565,7 @@
   }
 
   .panel::backdrop {
-    background: rgb(28 25 23 / 0.45);
+    background: rgb(24 12 26 / 0.42);
     opacity: 0;
     transition:
       opacity 420ms,
@@ -243,7 +605,9 @@
     max-height: none;
     overflow: hidden auto;
     overscroll-behavior: contain;
-    background: var(--color-paper);
+    background: color-mix(in oklab, var(--color-paper) 94%, transparent);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
     color: var(--color-ink);
     translate: var(--hidden-at);
     opacity: 0;
@@ -255,7 +619,7 @@
   }
 
   .project-dialog::backdrop {
-    background: rgb(28 25 23 / 0.55);
+    background: rgb(24 12 26 / 0.55);
     opacity: 0;
     transition:
       opacity 280ms,
@@ -290,9 +654,9 @@
       width: min(54rem, 100% - 4rem);
       height: fit-content;
       max-height: calc(100dvh - 4rem);
-      border: 1.5px solid var(--color-ink);
-      border-radius: 0.5rem;
-      box-shadow: 8px 8px 0 var(--color-ink);
+      border: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow-card);
     }
   }
 
@@ -309,11 +673,11 @@
 
   /*
    * The page keeps its width when the scrollbar goes, so nothing shifts behind the pop-up.
-   * The backdrop doesn't cover that empty strip, so it gets the dimmed paper colour.
+   * The backdrop doesn't cover that empty strip, so it gets a dimmed sky colour.
    */
   html:has(.project-dialog[open]) {
     scrollbar-gutter: stable;
-    background: #807d7a;
+    background: #523347;
   }
 
   /* Portrait that turns over like a card. */
@@ -364,7 +728,7 @@
     font-family: var(--font-serif);
     font-size: clamp(8rem, 19vw, 17.5rem);
     line-height: 1;
-    color: var(--color-maroon);
+    color: var(--color-accent);
     -webkit-text-stroke: 0.018em currentColor;
   }
 
@@ -387,10 +751,10 @@
 
   .taped-note {
     position: relative;
-    border: 1.5px solid var(--color-ink);
-    border-radius: 3px;
+    border: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent);
+    border-radius: 6px;
     background: var(--color-note);
-    box-shadow: 6px 6px 0 var(--color-ink);
+    box-shadow: var(--shadow-card);
     padding: 3rem clamp(1.5rem, 4vw, 2.25rem) 2.25rem;
     rotate: -2deg;
     transition: rotate 260ms ease-out;
@@ -408,7 +772,7 @@
     height: 2.1rem;
     rotate: 3deg;
     translate: -50% 0;
-    background: rgb(226 168 158 / 0.62);
+    background: rgb(240 150 118 / 0.55);
     /* Torn ends. */
     clip-path: polygon(
       0 0,
@@ -435,8 +799,7 @@
   /* Marker stroke that is drawn under the email, then fills up on hover. */
   .highlighter {
     padding-inline: 0.2em;
-    background: linear-gradient(100deg, rgb(233 185 176 / 0.75), var(--color-blush) 30%, rgb(233 185 176 / 0.85)) 0
-      88% / 0% 34% no-repeat;
+    background: linear-gradient(var(--color-marker), var(--color-marker)) 0 88% / 0% 34% no-repeat;
     border-radius: 0.3em 0.1em 0.35em 0.15em;
     transition: background-size 700ms cubic-bezier(0.6, 0.05, 0.25, 1);
   }
@@ -470,7 +833,7 @@
     font-family: var(--font-script);
     font-size: clamp(4.75rem, 10vw, 9rem);
     line-height: 0.85;
-    color: var(--color-maroon);
+    color: var(--color-accent);
   }
 
   .link {
@@ -484,7 +847,7 @@
   .link[aria-current],
   .link:hover {
     background-size: 100% 1px;
-    color: var(--color-maroon);
+    color: var(--color-accent);
   }
 
   /* Typing cursor. Blinks while typing, then fades. */
@@ -493,7 +856,7 @@
     width: max(1.5px, 0.018em);
     height: 0.72em;
     margin-left: 0.17em;
-    background: var(--color-maroon);
+    background: var(--color-accent);
     translate: 0 0.06em;
     animation: blink 900ms steps(1) infinite;
     transition: opacity 600ms ease;
@@ -508,5 +871,49 @@
 @keyframes blink {
   50% {
     opacity: 0;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-2.5vw);
+  }
+  to {
+    transform: translateX(2.5vw);
+  }
+}
+
+@keyframes glide {
+  from {
+    transform: translate(-8rem, 3svh);
+  }
+  to {
+    transform: translate(calc(100vw + 2rem), -3svh);
+  }
+}
+
+/* Two beats, then a glide. */
+@keyframes flap {
+  0%,
+  30%,
+  60%,
+  100% {
+    transform: scaleY(1);
+  }
+  15%,
+  45% {
+    transform: scaleY(0.25);
+  }
+}
+
+@keyframes scroll-cue {
+  to {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.45;
   }
 }

@@ -15,9 +15,9 @@ export default function ProjectRow({ project, onOpen }: Props) {
       onClick={onOpen}
       className="group grid cursor-pointer grid-cols-[6.5rem_1fr] items-center gap-x-5 gap-y-4 py-5 sm:grid-cols-[9.5rem_1fr] lg:grid-cols-[11rem_1fr_auto] lg:gap-x-9 lg:py-6"
     >
-      <ProjectMedia project={project} active={active} className="aspect-[16/10] rounded-md border-[1.5px] border-ink" />
+      <ProjectMedia project={project} active={active} className="aspect-[16/10] rounded-md border border-ink/15" />
       <div>
-        <h3 className="font-serif text-2xl leading-tight transition-colors group-hover:text-maroon lg:text-[1.75rem]">
+        <h3 className="font-serif text-2xl leading-tight transition-colors group-hover:text-accent lg:text-[1.75rem]">
           <button type="button" aria-haspopup="dialog" className="cursor-pointer text-left">
             {project.title}
           </button>

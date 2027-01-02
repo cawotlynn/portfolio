@@ -17,9 +17,9 @@ export default function ProjectCard({ project, onOpen }: Props) {
       {...handlers}
       onClick={onOpen}
       style={style}
-      className="ink-card flex h-full cursor-pointer flex-col overflow-hidden rounded-lg bg-card"
+      className="ink-card flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl"
     >
-      <ProjectMedia project={project} active={active} className="aspect-[16/9] border-b-[1.5px] border-ink" />
+      <ProjectMedia project={project} active={active} className="aspect-[16/9] border-b border-ink/15" />
 
       <div className="flex flex-1 flex-col p-4 xl:p-5">
         <h3 className="font-serif text-[1.4rem] leading-tight">

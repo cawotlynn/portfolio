@@ -2,14 +2,14 @@ import { animate, m, useMotionValue, useReducedMotion, useTransform, type Motion
 import { useEffect } from 'react'
 import { bodyPaths, dishPath, KEY_HEIGHT, shadowPath, topMatrix, topPath, type Box } from './geometry'
 
-const INK = '#1c1917'
+const INK = '#3a1428'
 
 const tones = {
-  cream: { top: '#fffdf9', dish: '#faf7f2', right: '#eadfce', front: '#cdbca3', label: INK },
-  maroon: { top: '#6e1b2a', dish: '#7c2435', right: '#541420', front: '#390b14', label: '#faf7f2' },
-  blush: { top: '#f4e6e8', dish: '#f9eff0', right: '#dcb5b9', front: '#bf8b91', label: '#6e1b2a' },
-  burgundy: { top: '#9c4b58', dish: '#a85a66', right: '#7c3642', front: '#592530', label: '#faf7f2' },
-  butter: { top: '#f7f0dc', dish: '#fcf7e9', right: '#ecdcb4', front: '#d6c08d', label: '#6e1b2a' },
+  cream: { top: '#fffaf0', dish: '#fff4e4', right: '#f3dcc0', front: '#dcb994', label: INK },
+  plum: { top: '#5f2145', dish: '#6f2b53', right: '#471634', front: '#2f0c22', label: '#fff3e4' },
+  peach: { top: '#ffcfae', dish: '#ffdabf', right: '#f0a983', front: '#d08462', label: '#5a1b37' },
+  terracotta: { top: '#cf6244', dish: '#da7357', right: '#a84730', front: '#7d2f20', label: '#fff6ec' },
+  apricot: { top: '#ffe0a8', dish: '#ffe9c0', right: '#f2bf76', front: '#d79a4c', label: '#5a1b37' },
 }
 
 export type KeyData = Box & { label: string; tone: keyof typeof tones }
@@ -45,7 +45,7 @@ export default function Keycap({ data, lift, delay, pressed, bob }: Props) {
   const topY = useTransform(z, (value) => -value)
 
   return (
-    <m.g style={{ y: bob }} stroke={INK} strokeWidth={2.2} strokeLinejoin="round">
+    <m.g style={{ y: bob }} stroke={INK} strokeWidth={1.6} strokeLinejoin="round">
       <m.path d={body} fill={tone.front} />
       <m.path d={right} fill={tone.right} strokeWidth={0} />
       <m.path d={edge} fill="none" strokeOpacity={0.55} strokeWidth={1.4} />
